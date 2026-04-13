@@ -98,6 +98,19 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#F8F9FB;color:#1a
 .level-btn strong{display:block;font-size:22px;color:#4A6CF7;margin-bottom:5px}
 .start-btn{padding:13px 34px;background:#4A6CF7;color:#fff;border:none;border-radius:12px;font-size:16px;cursor:pointer;font-weight:600;font-family:inherit;box-shadow:0 4px 12px rgba(74,108,247,.3)}
 
+/* Voice Pronunciation */
+.speak-btn{background:none;border:1px solid #C7D2FE;border-radius:16px;cursor:pointer;padding:3px 10px;font-size:12px;color:#4A6CF7;transition:all .15s;vertical-align:middle;line-height:1.5;font-family:inherit;user-select:none}
+.speak-btn:hover{background:#EEF2FF;border-color:#4A6CF7;transform:scale(1.05)}
+.speak-btn:active{background:#4A6CF7;color:#fff}
+.speak-btn.speaking{background:#4A6CF7;color:#fff;animation:tts-pulse .7s infinite}
+@keyframes tts-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.tts-panel{background:#F0F4FF;border:1px solid #C7D2FE;border-radius:12px;padding:10px 14px;margin-top:8px;display:flex;gap:8px;direction:ltr;align-items:center}
+.tts-panel-input{flex:1;padding:8px 12px;border:1px solid #C7D2FE;border-radius:20px;font-size:13px;outline:none;font-family:inherit;background:#fff;color:#1a1a2e}
+.tts-panel-input:focus{border-color:#4A6CF7}
+.tts-panel-btn{padding:8px 16px;background:#4A6CF7;color:#fff;border:none;border-radius:20px;cursor:pointer;font-size:13px;font-family:inherit;white-space:nowrap;font-weight:500}
+.tts-panel-btn:hover{background:#3B5EE8}
+.msg-tts{text-align:left;margin-top:6px;padding-top:6px;border-top:1px solid #E0E3FF}
+
 /* Loader */
 .dots span{display:inline-block;width:7px;height:7px;background:#4A6CF7;border-radius:50%;margin:0 2px;animation:bounce .9s infinite}
 .dots span:nth-child(2){animation-delay:.15s}
@@ -369,9 +382,12 @@ function renderTabContent() {
 
 // ── CHAT ──
 function renderChat() {
-  const msgs = state.chatHistory.map(m =>
-    `<div class="msg ${m.role === 'user' ? 'user' : 'agent'}">${escHtml(m.content)}</div>`
-  ).join('');
+  const msgs = state.chatHistory.map(m => {
+    if (m.role === 'user') {
+      return `<div class="msg user">${escHtml(m.content)}</div>`;
+    }
+    return `<div class="msg agent">${escHtml(m.content)}<div class="msg-tts"><button class="speak-btn" data-text="${attrEsc(m.content)}" onclick="speak(this.dataset.text,this)">🔊 استمع</button></div></div>`;
+  }).join('');
   const loader = state.loading
     ? `<div class="msg agent loading"><span class="dots"><span></span><span></span><span></span></span> يفكّر...</div>`
     : '';
@@ -385,6 +401,11 @@ function renderChat() {
   </div>
   <div class="hint-card">
     💡 جرّب: "علّمني أيام الأسبوع" · "Bonjour, je suis Ahmed" (صحّح لي) · "ما الفرق بين tu و vous؟"
+  </div>
+  <div class="tts-panel">
+    <span style="font-size:13px;color:#4A6CF7;white-space:nowrap;font-weight:600">🔊 انطق:</span>
+    <input class="tts-panel-input" id="ttsInput" placeholder="اكتب أي كلمة أو جملة فرنسية واستمع..." onkeydown="if(event.key==='Enter')speakFromInput()"/>
+    <button class="tts-panel-btn" onclick="speakFromInput()">استمع ▶</button>
   </div>`;
 }
 
@@ -400,9 +421,9 @@ function renderLesson() {
     <div class="section-label">المفردات الأساسية</div>
     ${lesson.vocab.map(v => `
       <div class="lesson-block">
-        <div class="lesson-french fr-text">${v.fr}</div>
+        <div class="lesson-french fr-text">${v.fr} <button class="speak-btn" data-text="${attrEsc(v.fr)}" onclick="speak(this.dataset.text,this)">🔊</button></div>
         <div class="lesson-arabic">${v.ar}</div>
-        <div class="lesson-pron">🔊 /${v.pron}/</div>
+        <div class="lesson-pron">/${v.pron}/</div>
       </div>`).join('')}
   </div>
   <div class="card">
@@ -413,7 +434,10 @@ function renderLesson() {
   </div>
   <div class="card">
     <div class="card-title">✨ مثال تطبيقي</div>
-    <div style="font-size:19px;font-weight:600;color:#4A6CF7;direction:ltr;padding:10px 0;border-bottom:1px solid #E0E3FF;margin-bottom:8px">${lesson.example.fr}</div>
+    <div style="font-size:19px;font-weight:600;color:#4A6CF7;direction:ltr;padding:10px 0;border-bottom:1px solid #E0E3FF;margin-bottom:8px">
+      ${lesson.example.fr}
+      <button class="speak-btn" data-text="${attrEsc(lesson.example.fr)}" onclick="speak(this.dataset.text,this)" style="font-size:13px;margin-right:10px;padding:4px 12px">🔊 استمع</button>
+    </div>
     <div style="font-size:14px;color:#555;padding:4px 0">${lesson.example.ar}</div>
   </div>
   ${lesson.cultural ? `<div class="card">
@@ -466,7 +490,10 @@ function renderVocab() {
   return `<div class="card">
     <div class="card-title">🔤 بطاقات المفردات — تكرار متباعد</div>
     <div class="srs-card-face">
-      <div class="srs-fr">${card.fr}</div>
+      <div class="srs-fr">
+        ${card.fr}
+        <button class="speak-btn" data-text="${attrEsc(card.fr)}" onclick="speak(this.dataset.text,this)" style="font-size:14px;padding:4px 12px;margin-right:8px">🔊</button>
+      </div>
       ${state.srsFlipped
         ? `<div class="srs-ar">${card.ar}</div><div class="srs-pron">🔊 /${card.pron}/</div>`
         : `<div class="srs-ar" style="opacity:.35;font-style:italic">اضغط الزر أدناه لترى الترجمة</div>`}
@@ -680,6 +707,59 @@ function rateSRS(rating) {
 // Helper: escape HTML
 function escHtml(str) {
   return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+// Helper: escape text for use in HTML data-* attributes
+function attrEsc(str) {
+  return str.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,' ');
+}
+
+// ============================================================
+// VOICE PRONUNCIATION — Web Speech API (fr-FR)
+// ============================================================
+let _frVoice = null;
+let _speakingBtn = null;
+
+function _loadFrVoice() {
+  if (!window.speechSynthesis) return;
+  const voices = window.speechSynthesis.getVoices();
+  _frVoice = voices.find(v => v.lang === 'fr-FR')
+          || voices.find(v => v.lang === 'fr-CA')
+          || voices.find(v => v.lang.startsWith('fr'))
+          || null;
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = _loadFrVoice;
+  _loadFrVoice();
+}
+
+function speak(text, btn) {
+  if (!('speechSynthesis' in window)) {
+    alert('متصفحك لا يدعم النطق الصوتي.\nيُنصح باستخدام Chrome أو Edge.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  if (_speakingBtn) { _speakingBtn.classList.remove('speaking'); _speakingBtn = null; }
+
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'fr-FR';
+  utt.rate = 0.82;
+  utt.pitch = 1;
+  _loadFrVoice();
+  if (_frVoice) utt.voice = _frVoice;
+
+  if (btn) { btn.classList.add('speaking'); _speakingBtn = btn; }
+  utt.onend = () => { if (btn) btn.classList.remove('speaking'); _speakingBtn = null; };
+  utt.onerror = () => { if (btn) btn.classList.remove('speaking'); _speakingBtn = null; };
+
+  window.speechSynthesis.speak(utt);
+}
+
+function speakFromInput() {
+  const inp = document.getElementById('ttsInput');
+  const btn = document.querySelector('.tts-panel-btn');
+  if (inp && inp.value.trim()) speak(inp.value.trim(), btn);
 }
 
 // ============================================================
