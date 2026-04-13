@@ -1,0 +1,5 @@
+# Never upload your API key
+.env
+
+# Node dependencies (re-install with npm install)
+node_modules/
