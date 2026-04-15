@@ -2,123 +2,139 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>🇫🇷 تعلّم الفرنسية</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#F8F9FB;color:#1a1a2e;direction:rtl;min-height:100vh}
-.app{max-width:860px;margin:0 auto;padding:12px}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#F4F6FB;color:#1a1a2e;direction:rtl;min-height:100vh}
+.app{max-width:880px;margin:0 auto;padding:12px}
 
-/* Header */
-.header{background:#fff;border:1px solid #E8EAF0;border-radius:14px;padding:14px 20px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.logo{font-size:20px;font-weight:600;color:#1a1a2e}
-.logo span{color:#4A6CF7}
-.level-badge{background:#4A6CF7;color:#fff;border-radius:20px;padding:4px 14px;font-size:13px;font-weight:600}
-.xp-bar-wrap{display:flex;align-items:center;gap:8px;font-size:12px;color:#888;margin-top:4px}
-.xp-bar{width:90px;height:6px;background:#E8EAF0;border-radius:3px;overflow:hidden}
+/* ── Header ── */
+.header{background:#fff;border:1px solid #E4E7F0;border-radius:14px;padding:12px 18px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.logo{font-size:19px;font-weight:700;color:#1a1a2e}.logo span{color:#4A6CF7}
+.header-right{display:flex;align-items:center;gap:10px}
+.level-badge{background:#4A6CF7;color:#fff;border-radius:20px;padding:4px 13px;font-size:12px;font-weight:600}
+.xp-row{display:flex;align-items:center;gap:6px;font-size:11px;color:#888;margin-top:3px}
+.xp-bar{width:80px;height:5px;background:#E4E7F0;border-radius:3px;overflow:hidden}
 .xp-fill{height:100%;background:linear-gradient(90deg,#4A6CF7,#7C3AED);border-radius:3px;transition:width .5s}
+.settings-btn{background:none;border:1px solid #E4E7F0;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:15px;color:#666;transition:all .15s}
+.settings-btn:hover{background:#F0F2FF;border-color:#4A6CF7}
 
-/* Nav tabs */
-.tabs{display:flex;gap:6px;margin-bottom:12px;background:#fff;border:1px solid #E8EAF0;border-radius:14px;padding:6px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.tab{flex:1;padding:9px 4px;border:none;background:transparent;cursor:pointer;border-radius:10px;font-size:13px;font-weight:500;color:#666;transition:all .15s;font-family:inherit}
+/* ── LLM Badge ── */
+.llm-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid}
+.llm-anthropic{background:#FFF0ED;border-color:#F4A68C;color:#C2390A}
+.llm-openai   {background:#F0FFF4;border-color:#86EFAC;color:#166534}
+.llm-gemini   {background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
+
+/* ── Tabs ── */
+.tabs{display:flex;gap:5px;margin-bottom:10px;background:#fff;border:1px solid #E4E7F0;border-radius:14px;padding:5px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.tab{flex:1;padding:8px 4px;border:none;background:transparent;cursor:pointer;border-radius:9px;font-size:12px;font-weight:500;color:#666;transition:all .15s;font-family:inherit}
 .tab.active{background:#4A6CF7;color:#fff;box-shadow:0 2px 8px rgba(74,108,247,.3)}
 .tab:hover:not(.active){background:#F0F2FF;color:#4A6CF7}
 
-/* Cards */
-.card{background:#fff;border:1px solid #E8EAF0;border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.card-title{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:#1a1a2e}
-.section-label{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+/* ── Cards ── */
+.card{background:#fff;border:1px solid #E4E7F0;border-radius:14px;padding:16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card-title{font-size:14px;font-weight:600;margin-bottom:11px;display:flex;align-items:center;gap:7px;color:#1a1a2e}
+.section-label{font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px}
 
-/* Chat */
-.chat-wrap{display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;padding:4px 0;margin-bottom:12px;scroll-behavior:smooth}
-.msg{padding:11px 15px;border-radius:14px;font-size:14px;line-height:1.65;max-width:88%;word-break:break-word;white-space:pre-wrap}
-.msg.user{background:#4A6CF7;color:#fff;margin-right:auto;border-bottom-right-radius:4px}
-.msg.agent{background:#F4F5FF;border:1px solid #E0E3FF;margin-left:auto;border-bottom-left-radius:4px;direction:rtl;color:#1a1a2e}
+/* ── Chat ── */
+.chat-wrap{display:flex;flex-direction:column;gap:6px;max-height:390px;overflow-y:auto;padding:4px 0;margin-bottom:10px;scroll-behavior:smooth}
+.msg{padding:10px 14px;border-radius:13px;font-size:14px;line-height:1.65;max-width:90%;word-break:break-word;white-space:pre-wrap;position:relative}
+.msg.user{background:#4A6CF7;color:#fff;margin-right:auto;border-bottom-right-radius:3px}
+.msg.agent{background:#F3F4FF;border:1px solid #DDE0FF;margin-left:auto;border-bottom-left-radius:3px;color:#1a1a2e}
 .msg.loading{opacity:.6}
-.chat-input-row{display:flex;gap:8px;direction:ltr}
-.chat-input{flex:1;padding:11px 15px;border:1px solid #E0E3FF;border-radius:12px;font-size:14px;font-family:inherit;background:#F8F9FF;color:#1a1a2e;direction:rtl;outline:none;transition:border .15s}
+/* speak button inside messages */
+.speak-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:none;cursor:pointer;font-size:13px;transition:all .15s;vertical-align:middle;margin-right:5px}
+.speak-btn.fr{background:#EEF2FF;color:#4A6CF7}.speak-btn.fr:hover{background:#4A6CF7;color:#fff}
+.speak-btn.speaking{background:#4A6CF7;color:#fff;animation:pulse .7s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.15)}}
+
+.chat-input-row{display:flex;gap:7px;direction:ltr}
+.chat-input{flex:1;padding:10px 14px;border:1px solid #DDE0FF;border-radius:11px;font-size:14px;font-family:inherit;background:#F8F9FF;color:#1a1a2e;direction:rtl;outline:none;transition:border .15s}
 .chat-input:focus{border-color:#4A6CF7;background:#fff}
-.send-btn{padding:11px 20px;background:#4A6CF7;color:#fff;border:none;border-radius:12px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:500;transition:all .15s}
-.send-btn:hover{background:#3B5EE8;transform:translateY(-1px)}
-.send-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.send-btn{padding:10px 18px;background:#4A6CF7;color:#fff;border:none;border-radius:11px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:500;transition:all .15s}
+.send-btn:hover{background:#3B5EE8}.send-btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* Lesson */
-.lesson-block{border-right:3px solid #4A6CF7;padding:10px 14px;margin-bottom:10px;background:#F8F9FF;border-radius:0 10px 10px 0}
-.lesson-french{font-size:20px;font-weight:600;color:#4A6CF7;direction:ltr;text-align:left;margin-bottom:3px}
-.lesson-arabic{font-size:14px;color:#444;margin-bottom:2px}
-.lesson-pron{font-size:12px;color:#888;font-style:italic;direction:ltr;text-align:left}
+/* ── Voice bar ── */
+.voice-bar{background:#F8F9FF;border:1px solid #DDE0FF;border-radius:11px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.voice-bar label{font-size:12px;color:#666;font-weight:500}
+.voice-select{padding:5px 10px;border:1px solid #DDE0FF;border-radius:8px;font-size:12px;background:#fff;color:#1a1a2e;font-family:inherit;cursor:pointer}
+.voice-speed{width:80px}
+.speak-text-input{flex:1;min-width:140px;padding:6px 10px;border:1px solid #DDE0FF;border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:#1a1a2e;direction:ltr}
+.speak-text-input::placeholder{direction:rtl}
+.voice-speak-btn{padding:6px 14px;background:#4A6CF7;color:#fff;border:none;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500}
 
-.tip-box{background:#F8F9FF;border:1px solid #E0E3FF;border-radius:10px;padding:12px 14px;margin-bottom:10px;direction:rtl;font-size:14px;line-height:1.7;color:#333}
+/* ── Lesson ── */
+.lesson-block{border-right:3px solid #4A6CF7;padding:9px 13px;margin-bottom:9px;background:#F8F9FF;border-radius:0 10px 10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lesson-text{flex:1}
+.lesson-french{font-size:19px;font-weight:600;color:#4A6CF7;direction:ltr;text-align:left;margin-bottom:2px}
+.lesson-arabic{font-size:13px;color:#444;margin-bottom:1px}
+.lesson-pron{font-size:11px;color:#888;font-style:italic;direction:ltr;text-align:left}
+.lesson-speak{flex-shrink:0}
+
+.tip-box{background:#F8F9FF;border:1px solid #DDE0FF;border-radius:10px;padding:11px 13px;margin-bottom:9px;direction:rtl;font-size:13px;line-height:1.75;color:#333}
 .tip-box.grammar{background:#FFFBF0;border-color:#FFE4A0}
 
-/* Quiz */
-.quiz-q{font-size:16px;font-weight:500;margin-bottom:16px;direction:rtl;line-height:1.6;color:#1a1a2e}
-.quiz-opts{display:flex;flex-direction:column;gap:8px}
-.quiz-opt{padding:13px 16px;border:1px solid #E0E3FF;border-radius:10px;cursor:pointer;font-size:14px;background:#F8F9FF;transition:all .15s;text-align:right;font-family:inherit;color:#1a1a2e;direction:rtl}
-.quiz-opt:hover:not(:disabled){border-color:#4A6CF7;background:#EEF2FF;transform:translateX(-2px)}
-.quiz-opt.correct{background:#D1FAE5;border-color:#10B981;color:#065F46;font-weight:500}
-.quiz-opt.wrong{background:#FEE2E2;border-color:#EF4444;color:#991B1B}
+/* ── Quiz ── */
+.quiz-q{font-size:15px;font-weight:500;margin-bottom:14px;line-height:1.6;color:#1a1a2e}
+.quiz-opts{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{padding:11px 15px;border:1px solid #DDE0FF;border-radius:10px;cursor:pointer;font-size:13px;background:#F8F9FF;transition:all .15s;text-align:right;font-family:inherit;color:#1a1a2e}
+.quiz-opt:hover:not(:disabled){border-color:#4A6CF7;background:#EEF2FF}
 .quiz-opt:disabled{cursor:default}
-.quiz-feedback{margin-top:14px;padding:12px 15px;border-radius:10px;font-size:14px;line-height:1.7}
+.quiz-feedback{margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;line-height:1.7}
 .quiz-feedback.ok{background:#D1FAE5;color:#065F46;border:1px solid #A7F3D0}
 .quiz-feedback.bad{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA}
-.next-btn{margin-top:10px;padding:10px 24px;background:#4A6CF7;color:#fff;border:none;border-radius:10px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:500;transition:all .15s}
-.next-btn:hover{background:#3B5EE8}
-.next-btn.green{background:#10B981}
-.next-btn.green:hover{background:#059669}
 
-/* SRS Vocab */
-.srs-card-face{text-align:center;padding:28px 20px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.srs-fr{font-size:30px;font-weight:600;color:#4A6CF7;direction:ltr;margin-bottom:8px}
-.srs-ar{font-size:20px;color:#444;margin-bottom:4px}
-.srs-pron{font-size:13px;color:#888;font-style:italic;direction:ltr}
-.srs-btns{display:flex;gap:10px;justify-content:center;margin-top:12px;direction:ltr}
-.srs-btn{flex:1;padding:11px;border:none;border-radius:10px;font-size:14px;cursor:pointer;font-weight:600;font-family:inherit;max-width:140px;transition:all .15s}
-.srs-btn:hover{transform:translateY(-1px)}
-.srs-easy{background:#D1FAE5;color:#065F46}
-.srs-med{background:#FEF3C7;color:#92400E}
-.srs-hard{background:#FEE2E2;color:#991B1B}
+/* ── SRS ── */
+.srs-face{text-align:center;padding:24px 16px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.srs-fr{font-size:28px;font-weight:600;color:#4A6CF7;direction:ltr;margin-bottom:6px}
+.srs-ar{font-size:18px;color:#444;margin-bottom:3px}
+.srs-pron{font-size:12px;color:#888;font-style:italic;direction:ltr}
+.srs-btns{display:flex;gap:8px;justify-content:center;margin-top:10px;direction:ltr}
+.srs-btn{flex:1;padding:10px;border:none;border-radius:9px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit;max-width:130px;transition:all .15s}
+.srs-easy{background:#D1FAE5;color:#065F46}.srs-med{background:#FEF3C7;color:#92400E}.srs-hard{background:#FEE2E2;color:#991B1B}
 
-/* Progress */
-.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.stat-card{background:#F8F9FF;border:1px solid #E0E3FF;border-radius:12px;padding:14px;text-align:center}
-.stat-num{font-size:30px;font-weight:600;color:#4A6CF7}
-.stat-lbl{font-size:12px;color:#888;margin-top:3px}
+/* ── Progress ── */
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.stat-card{background:#F8F9FF;border:1px solid #DDE0FF;border-radius:11px;padding:12px;text-align:center}
+.stat-num{font-size:28px;font-weight:600;color:#4A6CF7}
+.stat-lbl{font-size:11px;color:#888;margin-top:2px}
 .weak-list{list-style:none;padding:0}
-.weak-list li{padding:8px 12px;border-radius:8px;background:#FFF5F5;border:1px solid #FECACA;margin-bottom:6px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.weak-list li{padding:7px 11px;border-radius:8px;background:#FFF5F5;border:1px solid #FECACA;margin-bottom:5px;font-size:12px;display:flex;justify-content:space-between}
 .weak-pct{color:#EF4444;font-weight:600}
 
-/* Onboard */
-.onboard{text-align:center;padding:28px 20px}
-.onboard h2{font-size:26px;font-weight:600;margin-bottom:10px}
-.onboard p{color:#666;font-size:15px;margin-bottom:22px;line-height:1.7}
-.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto 22px}
-.level-btn{padding:18px;border:2px solid #E0E3FF;border-radius:12px;cursor:pointer;background:#F8F9FF;font-size:14px;font-family:inherit;color:#1a1a2e;transition:all .2s}
-.level-btn:hover{border-color:#4A6CF7;background:#EEF2FF;transform:translateY(-2px);box-shadow:0 4px 12px rgba(74,108,247,.15)}
-.level-btn strong{display:block;font-size:22px;color:#4A6CF7;margin-bottom:5px}
-.start-btn{padding:13px 34px;background:#4A6CF7;color:#fff;border:none;border-radius:12px;font-size:16px;cursor:pointer;font-weight:600;font-family:inherit;box-shadow:0 4px 12px rgba(74,108,247,.3)}
+/* ── Settings Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;direction:rtl}
+.modal h2{font-size:17px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.modal-close{margin-right:auto;background:none;border:none;font-size:20px;cursor:pointer;color:#888;line-height:1}
+.field-group{margin-bottom:14px}
+.field-group label{display:block;font-size:12px;font-weight:600;color:#555;margin-bottom:5px}
+.field-group select,.field-group input{width:100%;padding:9px 12px;border:1px solid #DDE0FF;border-radius:9px;font-size:13px;font-family:inherit;background:#F8F9FF;color:#1a1a2e;outline:none}
+.field-group select:focus,.field-group input:focus{border-color:#4A6CF7;background:#fff}
+.provider-status{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:5px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.ok{background:#10B981}.dot.missing{background:#EF4444}
+.save-btn{width:100%;padding:10px;background:#4A6CF7;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:6px}
+.model-hint{font-size:11px;color:#888;margin-top:4px;line-height:1.5}
 
-/* Voice Pronunciation */
-.speak-btn{background:none;border:1px solid #C7D2FE;border-radius:16px;cursor:pointer;padding:3px 10px;font-size:12px;color:#4A6CF7;transition:all .15s;vertical-align:middle;line-height:1.5;font-family:inherit;user-select:none}
-.speak-btn:hover{background:#EEF2FF;border-color:#4A6CF7;transform:scale(1.05)}
-.speak-btn:active{background:#4A6CF7;color:#fff}
-.speak-btn.speaking{background:#4A6CF7;color:#fff;animation:tts-pulse .7s infinite}
-@keyframes tts-pulse{0%,100%{opacity:1}50%{opacity:.55}}
-.tts-panel{background:#F0F4FF;border:1px solid #C7D2FE;border-radius:12px;padding:10px 14px;margin-top:8px;display:flex;gap:8px;direction:ltr;align-items:center}
-.tts-panel-input{flex:1;padding:8px 12px;border:1px solid #C7D2FE;border-radius:20px;font-size:13px;outline:none;font-family:inherit;background:#fff;color:#1a1a2e}
-.tts-panel-input:focus{border-color:#4A6CF7}
-.tts-panel-btn{padding:8px 16px;background:#4A6CF7;color:#fff;border:none;border-radius:20px;cursor:pointer;font-size:13px;font-family:inherit;white-space:nowrap;font-weight:500}
-.tts-panel-btn:hover{background:#3B5EE8}
-.msg-tts{text-align:left;margin-top:6px;padding-top:6px;border-top:1px solid #E0E3FF}
+/* ── Onboard ── */
+.onboard{text-align:center;padding:26px 18px}
+.onboard h2{font-size:24px;font-weight:600;margin-bottom:9px}
+.onboard p{color:#666;font-size:14px;margin-bottom:20px;line-height:1.7}
+.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto 20px}
+.level-btn{padding:16px;border:2px solid #DDE0FF;border-radius:12px;cursor:pointer;background:#F8F9FF;font-size:13px;font-family:inherit;color:#1a1a2e;transition:all .2s}
+.level-btn:hover{border-color:#4A6CF7;background:#EEF2FF;transform:translateY(-2px)}
+.level-btn strong{display:block;font-size:20px;color:#4A6CF7;margin-bottom:4px}
 
-/* Loader */
-.dots span{display:inline-block;width:7px;height:7px;background:#4A6CF7;border-radius:50%;margin:0 2px;animation:bounce .9s infinite}
-.dots span:nth-child(2){animation-delay:.15s}
-.dots span:nth-child(3){animation-delay:.3s}
-@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
-
-.fr-text{direction:ltr;text-align:left;display:inline-block}
-.hint-card{background:#F0F4FF;border:1px solid #C7D2FE;border-radius:10px;padding:10px 14px;font-size:13px;color:#4338CA;text-align:center}
+/* ── Misc ── */
+.next-btn{padding:9px 22px;background:#4A6CF7;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500;transition:background .15s}
+.next-btn:hover{background:#3B5EE8}.next-btn.green{background:#10B981}.next-btn.green:hover{background:#059669}
+.hint-card{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px;padding:9px 13px;font-size:12px;color:#4338CA;text-align:center;margin-bottom:10px}
+.dots span{display:inline-block;width:6px;height:6px;background:#4A6CF7;border-radius:50%;margin:0 2px;animation:bounce .9s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+.fr-text{direction:ltr;display:inline-block}
 </style>
 </head>
 <body>
@@ -126,470 +142,549 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#F8F9FB;color:#1a
 
 <script>
 // ============================================================
-// CURRICULUM DATA — A0 → B1 with Arabic translations
+// CURRICULUM DATA
 // ============================================================
 const CURRICULUM = {
-  A0: [
-    {
-      id:"a0_l1",
-      title:"التحية الأساسية — Les salutations",
-      vocab:[
-        {fr:"Bonjour",ar:"مرحباً / صباح الخير",pron:"bon-ZHOOR"},
-        {fr:"Bonsoir",ar:"مساء الخير",pron:"bon-SWAAR"},
-        {fr:"Au revoir",ar:"مع السلامة",pron:"oh ruh-VWAR"},
-        {fr:"Merci",ar:"شكراً",pron:"mer-SEE"},
-        {fr:"S'il vous plaît",ar:"من فضلك (رسمي)",pron:"seel-voo-PLAY"},
-        {fr:"S'il te plaît",ar:"من فضلك (غير رسمي)",pron:"seel-tuh-PLAY"},
-        {fr:"Oui / Non",ar:"نعم / لا",pron:"WEE / NOH"},
-        {fr:"Excusez-moi",ar:"عذراً / لو سمحت",pron:"ex-KUU-zay-MWAA"},
-      ],
-      grammar:"ترتيب الجملة الفرنسية: فاعل + فعل + مفعول — عكس العربية الفصحى! في العربية نقول 'ذهب أحمد' أما في الفرنسية: Ahmed est allé (أحمد ذهب). الفاعل دائماً أول.",
-      pron_tip:"حرف R الفرنسي يُنطق من أعمق الحلق، شبيه بالحاء أو الخاء العربية. مثال: Merci = mer-SEE (الـ R خفيفة من الحلق). كلمة 'بسرعة': Rouge (أحمر) = ROUZH",
-      example:{fr:"Bonjour ! Merci beaucoup, au revoir !",ar:"مرحباً! شكراً جزيلاً، مع السلامة!"},
-      cultural:"في فرنسا يُقبَّل على الخد مرتين عند اللقاء (la bise). مع الغرباء يُصافَح فقط. Bonjour إلزامية عند دخول أي محل!",
-      quiz:[
-        {q:"كيف تقول 'شكراً جزيلاً' بالفرنسية؟",opts:["Bonjour","Merci beaucoup","Au revoir","S'il vous plaît"],ans:1,exp:"Merci = شكراً، beaucoup = كثيراً/جزيلاً. معاً: شكراً جزيلاً!"},
-        {q:"ما الفرق بين 'Bonjour' و 'Bonsoir'؟",opts:["لا فرق","Bonjour للنهار، Bonsoir لليل","Bonjour للأصدقاء فقط","Bonsoir أرقى"],ans:1,exp:"Bon = جيد/طيب، jour = يوم، soir = مساء. بسيطة!"},
-        {q:"ما هو ترتيب الجملة الفرنسية؟",opts:["فعل + فاعل","فاعل + فعل + مفعول","مفعول + فعل + فاعل","فعل + مفعول + فاعل"],ans:1,exp:"الفرنسية: فاعل أولاً ثم فعل. عكس الفصحى لكن مثل العامية المصرية!"},
-      ]
-    },
-    {
-      id:"a0_l2",
-      title:"الأرقام ١-٢٠ — Les chiffres",
-      vocab:[
-        {fr:"Un / Une",ar:"واحد / واحدة",pron:"AN / UUN"},
-        {fr:"Deux",ar:"اثنان",pron:"DOH"},
-        {fr:"Trois",ar:"ثلاثة",pron:"TRWAA"},
-        {fr:"Cinq",ar:"خمسة",pron:"SANK"},
-        {fr:"Dix",ar:"عشرة",pron:"DEES"},
-        {fr:"Quinze",ar:"خمسة عشر",pron:"KANZ"},
-        {fr:"Vingt",ar:"عشرون",pron:"VAN"},
-      ],
-      grammar:"الفرنسية فيها تذكير وتأنيث مثل العربية تماماً. un livre (كتاب — مذكر) / une table (طاولة — مؤنث). المشكلة: لا قاعدة ثابتة، يجب حفظ جنس كل كلمة مع الكلمة!",
-      pron_tip:"نهايات كثيرة صامتة في الفرنسية! Vingt = VAN (التاء والجيم صامتتان). Trois = TRWAA (الـ S صامتة). قاعدة: CAREFUL = الحروف التي تُنطق في النهاية هي C-A-R-E-F-U-L",
-      example:{fr:"J'ai deux frères et trois sœurs.",ar:"لدي أخان وثلاث أخوات."},
-      cultural:"الأرقام الفرنسية تصبح معقدة! 70 = soixante-dix (ستون + عشرة). 80 = quatre-vingts (أربعة × عشرين). 90 = quatre-vingt-dix. نعم، هذا حقيقي 😄",
-      quiz:[
-        {q:"كيف تقول 'عشرة' بالفرنسية؟",opts:["Cinq","Deux","Dix","Vingt"],ans:2,exp:"Dix = عشرة، تُنطق DEES. لا تنطق الـ x!"},
-        {q:"un / une — ما الفرق؟",opts:["لا فرق أبداً","مذكر / مؤنث","مفرد / جمع","قديم / حديث"],ans:1,exp:"مثل العربية تماماً: كل اسم له جنس. un = للمذكر، une = للمؤنث."},
-        {q:"كم يساوي 'Vingt' بالأرقام؟",opts:["12","15","20","30"],ans:2,exp:"Vingt = 20، تُنطق VAN. الـ gt صامتة تماماً!"},
-      ]
-    }
+  A0:[
+    {id:"a0_l1",title:"التحية — Les salutations",
+     vocab:[
+       {fr:"Bonjour",ar:"مرحباً / صباح الخير",pron:"bon-ZHOOR"},
+       {fr:"Bonsoir",ar:"مساء الخير",pron:"bon-SWAAR"},
+       {fr:"Au revoir",ar:"مع السلامة",pron:"oh ruh-VWAR"},
+       {fr:"Merci beaucoup",ar:"شكراً جزيلاً",pron:"mer-SEE boh-KOO"},
+       {fr:"S'il vous plaît",ar:"من فضلك (رسمي)",pron:"seel-voo-PLAY"},
+       {fr:"Oui / Non",ar:"نعم / لا",pron:"WEE / NOH"},
+     ],
+     grammar:"ترتيب الجملة الفرنسية: فاعل + فعل + مفعول — عكس الفصحى لكن مثل العامية! 'أنا أحب القهوة' = J'aime le café",
+     pron_tip:"حرف R الفرنسي يُنطق من الحلق، قريب من الخاء/الغين العربية. مثال: Merci = مير-SEE (الـ R خفيفة من أعماق الحلق)",
+     example:{fr:"Bonjour ! Merci beaucoup, au revoir !",ar:"مرحباً! شكراً جزيلاً، مع السلامة!"},
+     cultural:"Bonjour إلزامية عند دخول أي محل في فرنسا — عدم قولها يُعدّ وقاحة!",
+     quiz:[
+       {q:"كيف تقول 'شكراً جزيلاً'؟",opts:["Bonjour","Merci beaucoup","Au revoir","S'il vous plaît"],ans:1,exp:"Merci = شكراً، beaucoup = جزيلاً/كثيراً"},
+       {q:"ما معنى 'Au revoir'؟",opts:["مرحباً","شكراً","مع السلامة","من فضلك"],ans:2,exp:"Au revoir = حتى اللقاء / مع السلامة"},
+       {q:"ترتيب الجملة الفرنسية؟",opts:["فعل+فاعل","فاعل+فعل+مفعول","مفعول+فعل+فاعل","فعل+مفعول"],ans:1,exp:"الفاعل دائماً أول — مثل العامية المصرية!"},
+     ]},
+    {id:"a0_l2",title:"الأرقام — Les chiffres",
+     vocab:[
+       {fr:"Un / Une",ar:"واحد / واحدة",pron:"AN / UUN"},
+       {fr:"Deux",ar:"اثنان",pron:"DOH"},
+       {fr:"Cinq",ar:"خمسة",pron:"SANK"},
+       {fr:"Dix",ar:"عشرة",pron:"DEES"},
+       {fr:"Vingt",ar:"عشرون",pron:"VAN"},
+     ],
+     grammar:"الفرنسية فيها مذكر ومؤنث مثل العربية. un livre (كتاب-مذكر) / une table (طاولة-مؤنث). يجب حفظ الجنس مع كل كلمة!",
+     pron_tip:"نهايات كثيرة صامتة! Vingt = VAN (التاء والجيم صامتتان). Trois = TRWAA (الـ S صامتة). قاعدة: حروف CAREFUL هي التي تُنطق في النهاية",
+     example:{fr:"J'ai deux frères et trois sœurs.",ar:"لدي أخان وثلاث أخوات."},
+     cultural:"الأرقام الفرنسية معقدة! 70 = soixante-dix (60+10). 80 = quatre-vingts (4×20). 90 = quatre-vingt-dix. نعم هذا حقيقي 😄",
+     quiz:[
+       {q:"كيف تقول 'عشرة'؟",opts:["Cinq","Deux","Dix","Vingt"],ans:2,exp:"Dix = عشرة، تُنطق DEES. لا تنطق الـ x!"},
+       {q:"الفرق بين un و une؟",opts:["لا فرق","مذكر/مؤنث","مفرد/جمع","قديم/حديث"],ans:1,exp:"un = مذكر، une = مؤنث. مثل الفرق بين 'كتاب' و'طاولة' في العربية"},
+     ]}
   ],
-  A1: [
-    {
-      id:"a1_l1",
-      title:"التعريف بالنفس — Se présenter",
-      vocab:[
-        {fr:"Je m'appelle",ar:"اسمي",pron:"zhuh ma-PEL"},
-        {fr:"J'habite à",ar:"أسكن في",pron:"zha-BEET ah"},
-        {fr:"J'ai ... ans",ar:"عمري ... سنة",pron:"zhay ... ON"},
-        {fr:"Je suis",ar:"أنا (+ مهنة/جنسية)",pron:"zhuh SWEE"},
-        {fr:"Je parle arabe",ar:"أتحدث العربية",pron:"zhuh PARL ah-RAB"},
-        {fr:"Je travaille",ar:"أعمل",pron:"zhuh tra-VAI"},
-        {fr:"Enchanté(e)",ar:"يسعدني لقاؤك",pron:"on-shon-TAY"},
-      ],
-      grammar:"تصريف الفعل être (يكون) — الفعل الأهم في الفرنسية:\n• Je suis = أنا\n• Tu es = أنت\n• Il/Elle est = هو/هي\n• Nous sommes = نحن\n• Vous êtes = أنتم (أو أنت الرسمي)\n• Ils/Elles sont = هم/هن",
-      pron_tip:"Je تُنطق 'zhuh' — مثل الجيم المصرية الناعمة مع الشين. الـ e في نهاية الكلمات الفرنسية في الغالب صامتة: appelle = a-PEL (الـ e الأخيرة لا تُنطق)",
-      example:{fr:"Bonjour ! Je m'appelle Layla. J'habite au Caire. J'ai vingt-deux ans. Je suis étudiante.",ar:"مرحباً! اسمي ليلى. أسكن في القاهرة. عمري اثنان وعشرون عاماً. أنا طالبة."},
-      cultural:"في فرنسا يُستخدم 'vous' (أنتم/أنت الرسمي) مع الغرباء والكبار. 'tu' للأصدقاء والصغار. الخطأ في الاختيار قد يُعدّ وقاحة!",
-      quiz:[
-        {q:"كيف تقول 'أسكن في دبي'؟",opts:["Je suis Dubai","J'habite à Dubai","Je parle Dubai","J'ai Dubai"],ans:1,exp:"J'habite à = أسكن في. حرف الجر à مهم جداً ولا يُحذف!"},
-        {q:"ما معنى 'Je suis ingénieur'؟",opts:["أنا أحب الهندسة","أنا مهندس","أدرس الهندسة","عندي مهندس"],ans:1,exp:"Je suis + مهنة = أنا [مهنة]. ملاحظة: لا نضع un/une قبل المهنة مع être."},
-        {q:"كيف تقول 'أنا' بالفرنسية؟",opts:["Tu","Il","Je","Vous"],ans:2,exp:"Je = أنا. دائماً حرف صغير إلا في بداية الجملة. في الفرنسية المحادثة أحياناً تُنطق 'ch' بدلاً من 'j'."},
-      ]
-    }
+  A1:[
+    {id:"a1_l1",title:"التعريف بالنفس — Se présenter",
+     vocab:[
+       {fr:"Je m'appelle",ar:"اسمي",pron:"zhuh ma-PEL"},
+       {fr:"J'habite à",ar:"أسكن في",pron:"zha-BEET ah"},
+       {fr:"J'ai ... ans",ar:"عمري ... سنة",pron:"zhay ... ON"},
+       {fr:"Je suis",ar:"أنا (مهنة/جنسية)",pron:"zhuh SWEE"},
+       {fr:"Je parle arabe",ar:"أتحدث العربية",pron:"zhuh PARL ah-RAB"},
+       {fr:"Enchanté(e)",ar:"يسعدني لقاؤك",pron:"on-shon-TAY"},
+     ],
+     grammar:"تصريف être (يكون):\nJe suis = أنا\nTu es = أنت\nIl/Elle est = هو/هي\nNous sommes = نحن\nVous êtes = أنتم (أو أنت الرسمي)\nIls/Elles sont = هم/هن",
+     pron_tip:"Je تُنطق 'zhuh' — مثل الجيم المصرية الناعمة. الـ e في نهاية الكلمة غالباً صامتة: appelle = a-PEL",
+     example:{fr:"Je m'appelle Layla. J'habite au Caire. J'ai vingt-deux ans.",ar:"اسمي ليلى. أسكن في القاهرة. عمري اثنان وعشرون عاماً."},
+     cultural:"في فرنسا: 'vous' للغرباء والكبار، 'tu' للأصدقاء. الخطأ قد يبدو وقاحة!",
+     quiz:[
+       {q:"كيف تقول 'أسكن في دبي'؟",opts:["Je suis Dubai","J'habite à Dubai","Je parle Dubai","J'ai Dubai"],ans:1,exp:"J'habite à = أسكن في. حرف الجر à لا يُحذف!"},
+       {q:"ما معنى 'Je suis ingénieur'؟",opts:["أحب الهندسة","أنا مهندس","أدرس الهندسة","عندي مهندس"],ans:1,exp:"Je suis + مهنة = أنا [مهنة]. لا نضع un/une مع المهن بعد être"},
+     ]}
   ],
-  A2: [
-    {
-      id:"a2_l1",
-      title:"الماضي المركّب — Le passé composé",
-      vocab:[
-        {fr:"J'ai mangé",ar:"أكلتُ",pron:"zhay mon-ZHAY"},
-        {fr:"J'ai parlé",ar:"تحدثتُ",pron:"zhay par-LAY"},
-        {fr:"Je suis allé(e)",ar:"ذهبتُ",pron:"zhuh swee za-LAY"},
-        {fr:"Il a fait",ar:"فعل / صنع",pron:"eel ah FAY"},
-        {fr:"Nous avons vu",ar:"رأينا",pron:"noo za-VON VUU"},
-        {fr:"Hier",ar:"أمس",pron:"YAIR"},
-        {fr:"La semaine dernière",ar:"الأسبوع الماضي",pron:"la smenn dair-NYAIR"},
-      ],
-      grammar:"الماضي المركّب = avoir أو être + participe passé (اسم المفعول).\n• معظم الأفعال: avoir → J'ai + mangé\n• أفعال الحركة والتنقل: être → Je suis + allé(e)\nقاعدة DR. MRS. VANDERTRAMP: أفعال تستخدم être هي: Devenir, Revenir, Monter, Rester, Sortir, Venir, Aller, Naître, Descendre, Entrer, Rentrer, Tomber, Retourner, Arriver, Mourir, Partir",
-      pron_tip:"نهاية -é تُنطق 'ay' مثل الألف المقصورة. mangé = mon-ZHAY، parlé = par-LAY. النهايات -i و-u أيضاً تُنطق كما تُكتب: fini (FEE-NEE)، vu (VUU)",
-      example:{fr:"Hier, j'ai mangé du couscous et je suis allé(e) au marché avec ma famille.",ar:"أمس، أكلتُ الكسكس وذهبتُ إلى السوق مع عائلتي."},
-      cultural:"الكسكس (couscous) طبق شمال أفريقي أصبح الطبق الأكثر طهياً في البيوت الفرنسية! الأكل وقت الغداء مقدّس في فرنسا — ساعة ونصف على الأقل.",
-      quiz:[
-        {q:"كيف تقول 'ذهبتُ إلى المدرسة'؟",opts:["J'ai allé à l'école","Je suis allé à l'école","J'ai été à l'école","Je allé à l'école"],ans:1,exp:"aller (ذهب) من أفعال الحركة → يستخدم être لا avoir. لذلك: Je suis allé(e) وليس J'ai allé!"},
-        {q:"ما معنى 'Elle a fait ses devoirs'؟",opts:["ستعمل واجبها","كانت تعمل","عملت واجبها","تعمل واجبها الآن"],ans:2,exp:"a fait = passé composé لـ faire. يعني: فعلت/عملت في الماضي. الفعل faire من الأفعال الشاذة."},
-        {q:"أي هذه الأفعال يستخدم être في الماضي؟",opts:["manger (أكل)","parler (تحدث)","aller (ذهب)","voir (رأى)"],ans:2,exp:"aller من DR. MRS. VANDERTRAMP — أفعال الحركة والتنقل تستخدم être."},
-      ]
-    }
+  A2:[
+    {id:"a2_l1",title:"الماضي المركّب — Le passé composé",
+     vocab:[
+       {fr:"J'ai mangé",ar:"أكلتُ",pron:"zhay mon-ZHAY"},
+       {fr:"J'ai parlé",ar:"تحدثتُ",pron:"zhay par-LAY"},
+       {fr:"Je suis allé(e)",ar:"ذهبتُ",pron:"zhuh swee za-LAY"},
+       {fr:"Il a fait",ar:"فعل/صنع",pron:"eel ah FAY"},
+       {fr:"Hier",ar:"أمس",pron:"YAIR"},
+     ],
+     grammar:"الماضي المركّب = avoir أو être + participe passé.\n• معظم الأفعال: avoir → J'ai mangé\n• أفعال الحركة: être → Je suis allé(e)\nقاعدة DR. MRS. VANDERTRAMP: Devenir,Revenir,Monter,Rester,Sortir,Venir,Aller,Naître,Descendre,Entrer,Rentrer,Tomber,Retourner,Arriver,Mourir,Partir",
+     pron_tip:"نهاية -é تُنطق 'ay' مثل الألف المقصورة. mangé = mon-ZHAY. fini = FEE-NEE. vu = VUU",
+     example:{fr:"Hier, j'ai mangé du couscous et je suis allé au marché.",ar:"أمس، أكلتُ الكسكس وذهبتُ إلى السوق."},
+     cultural:"الكسكس (couscous) أصبح الطبق الأكثر طهياً في البيوت الفرنسية!",
+     quiz:[
+       {q:"كيف تقول 'ذهبتُ إلى المدرسة'؟",opts:["J'ai allé à l'école","Je suis allé à l'école","J'ai été à l'école","Je allé à l'école"],ans:1,exp:"aller = فعل حركة → يستخدم être لا avoir. Je suis allé(e)!"},
+       {q:"ما معنى 'Elle a fait ses devoirs'؟",opts:["ستعمل واجبها","كانت تعمل","عملت واجبها","تعمل الآن"],ans:2,exp:"a fait = passé composé لـ faire. يعني: فعلت في الماضي"},
+     ]}
   ],
-  B1: [
-    {
-      id:"b1_l1",
-      title:"التعبير عن الرأي — Donner son avis",
-      vocab:[
-        {fr:"Je pense que",ar:"أعتقد أن / أظن أن",pron:"zhuh PONS kuh"},
-        {fr:"À mon avis",ar:"في رأيي",pron:"ah mon ah-VEE"},
-        {fr:"Il me semble que",ar:"يبدو لي أن",pron:"eel muh SOM-bluh kuh"},
-        {fr:"Cependant",ar:"ومع ذلك / بيد أن",pron:"suh-pon-DON"},
-        {fr:"En revanche",ar:"في المقابل",pron:"on ruh-VONSH"},
-        {fr:"D'une part... d'autre part",ar:"من جهة... ومن جهة أخرى",pron:"duun PAR... DOT-ruh PAR"},
-        {fr:"Il faut que",ar:"يجب أن (+ مضارع تمنيّ)",pron:"eel FOH kuh"},
-      ],
-      grammar:"المضارع التمنّي (Le subjonctif) — يأتي بعد عبارات الضرورة والرغبة والشك:\n• Il faut que tu étudies = يجب أن تدرس\n• Je veux que tu viennes = أريد أن تأتي\n• Bien que ce soit difficile = رغم أن هذا صعب\nالتصريف: اضف -e, -es, -e, -ions, -iez, -ent إلى جذر الجمع",
-      pron_tip:"الحروف الأنفية الفرنسية صعبة على العرب: on/an/en/in تُنطق بإطلاق هواء من الأنف. مثال: cependant = suh-pon-DON — الـ 'on' كلها أنفية. تدرّب: اضغط على أنفك وانطق 'أون'",
-      example:{fr:"À mon avis, le français est difficile, cependant c'est une langue très utile pour le travail.",ar:"في رأيي، الفرنسية صعبة، ومع ذلك فهي لغة مفيدة جداً في العمل."},
-      cultural:"الفرنسيون يحبون النقاش والجدال الفكري — لا يُعدّ ذلك وقاحة بل ثقافة! قول 'Je ne suis pas d'accord' (لا أوافق) أمر طبيعي تماماً في المحادثات.",
-      quiz:[
-        {q:"كيف تقول 'في رأيي' بالفرنسية؟",opts:["Je crois","À mon avis","Il pense","Selon lui"],ans:1,exp:"À mon avis من أشهر تعبيرات الرأي. mon = رأيي (مضاف إليه)، avis = رأي."},
-        {q:"ما الفرق الأسلوبي بين 'mais' و 'cependant'؟",opts:["لا فرق","cependant أرقى أسلوبياً ويُفضَّل في الكتابة","mais للمستقبل فقط","cependant للنفي"],ans:1,exp:"كلاهما 'لكن'، لكن cependant أرقى وأكثر رسمية. في المقالات والكتابة الأكاديمية: استخدم cependant. في المحادثة: mais."},
-        {q:"متى يُستخدم Le subjonctif؟",opts:["دائماً بعد que","بعد أفعال الرغبة والضرورة والشك","في الماضي فقط","مع الأسماء"],ans:1,exp:"Il faut que + subjonctif، Je veux que + subjonctif، bien que + subjonctif. هذا من أصعب قواعد الفرنسية!"},
-      ]
-    }
+  B1:[
+    {id:"b1_l1",title:"التعبير عن الرأي — Donner son avis",
+     vocab:[
+       {fr:"Je pense que",ar:"أعتقد أن",pron:"zhuh PONS kuh"},
+       {fr:"À mon avis",ar:"في رأيي",pron:"ah mon ah-VEE"},
+       {fr:"Il me semble que",ar:"يبدو لي أن",pron:"eel muh SOM-bluh kuh"},
+       {fr:"Cependant",ar:"ومع ذلك",pron:"suh-pon-DON"},
+       {fr:"En revanche",ar:"في المقابل",pron:"on ruh-VONSH"},
+     ],
+     grammar:"Le subjonctif — المضارع التمنّي يأتي بعد:\n• Il faut que + subjonctif = يجب أن\n• Je veux que + subjonctif = أريد أن\n• Bien que + subjonctif = رغم أن\nمثال: Il faut que tu étudies = يجب أن تدرس",
+     pron_tip:"الحروف الأنفية صعبة على العرب: on/an/en/in تُنطق بإطلاق هواء من الأنف. cependant = suh-pon-DON — الـ 'on' أنفية",
+     example:{fr:"À mon avis, le français est difficile, cependant c'est très utile.",ar:"في رأيي، الفرنسية صعبة، ومع ذلك فهي مفيدة جداً."},
+     cultural:"الفرنسيون يحبون النقاش — 'Je ne suis pas d'accord' (لا أوافق) أمر طبيعي تماماً!",
+     quiz:[
+       {q:"كيف تقول 'في رأيي'؟",opts:["Je crois","À mon avis","Il pense","Selon lui"],ans:1,exp:"À mon avis = في رأيي. من أشهر عبارات التعبير عن الرأي"},
+       {q:"الفرق بين mais و cependant؟",opts:["لا فرق","cependant أرقى للكتابة الرسمية","mais للمستقبل","cependant للنفي"],ans:1,exp:"كلاهما 'لكن'، لكن cependant أرقى ويُفضَّل في الكتابة"},
+     ]}
   ]
 };
 
-// ============================================================
-// SRS VOCABULARY BANK
-// ============================================================
 const SRS_VOCAB = [
   {fr:"Bonjour",ar:"مرحباً",pron:"bon-ZHOOR",level:0},
   {fr:"Merci",ar:"شكراً",pron:"mer-SEE",level:0},
-  {fr:"S'il vous plaît",ar:"من فضلك",pron:"seel-voo-PLAY",level:0},
   {fr:"Au revoir",ar:"مع السلامة",pron:"oh ruh-VWAR",level:0},
+  {fr:"S'il vous plaît",ar:"من فضلك",pron:"seel-voo-PLAY",level:0},
   {fr:"Je m'appelle",ar:"اسمي",pron:"zhuh ma-PEL",level:0},
   {fr:"J'habite",ar:"أسكن",pron:"zha-BEET",level:0},
   {fr:"Aujourd'hui",ar:"اليوم",pron:"o-zhoor-DWEE",level:0},
   {fr:"Demain",ar:"غداً",pron:"duh-MAN",level:0},
   {fr:"Hier",ar:"أمس",pron:"YAIR",level:0},
-  {fr:"Je suis",ar:"أنا (كون)",pron:"zhuh SWEE",level:0},
+  {fr:"Je suis",ar:"أنا",pron:"zhuh SWEE",level:0},
   {fr:"Il fait beau",ar:"الطقس جميل",pron:"eel fay BOH",level:0},
   {fr:"C'est délicieux",ar:"هذا لذيذ",pron:"say day-LEE-syuh",level:0},
-  {fr:"Je ne comprends pas",ar:"أنا لا أفهم",pron:"zhuh nuh kom-PRON pah",level:0},
-  {fr:"Parlez-vous arabe?",ar:"هل تتحدث العربية؟",pron:"par-LAY-voo ah-RAB",level:0},
+  {fr:"Je ne comprends pas",ar:"لا أفهم",pron:"zhuh nuh kom-PRON pah",level:0},
   {fr:"Combien ça coûte?",ar:"بكم هذا؟",pron:"kom-BYAN sa KOOT",level:0},
+  {fr:"Où est...?",ar:"أين يوجد...؟",pron:"oo AY",level:0},
 ];
 
 // ============================================================
-// APP STATE
+// LLM PROVIDER CONFIG (frontend side)
+// ============================================================
+const LLM_MODELS = {
+  anthropic: [
+    {id:"claude-sonnet-4-20250514", label:"Claude Sonnet 4 (أفضل توازن ✨)"},
+    {id:"claude-opus-4-5",          label:"Claude Opus 4.5 (الأقوى)"},
+    {id:"claude-haiku-4-5-20251001",label:"Claude Haiku 4.5 (الأسرع)"},
+  ],
+  openai: [
+    {id:"gpt-4o",      label:"GPT-4o (أفضل توازن ✨)"},
+    {id:"gpt-4o-mini", label:"GPT-4o Mini (الأسرع والأرخص)"},
+    {id:"gpt-4-turbo", label:"GPT-4 Turbo (الأقوى)"},
+  ],
+  gemini: [
+    {id:"gemini-1.5-flash", label:"Gemini 1.5 Flash (الأسرع ✨)"},
+    {id:"gemini-1.5-pro",   label:"Gemini 1.5 Pro (الأقوى)"},
+    {id:"gemini-2.0-flash", label:"Gemini 2.0 Flash (الأحدث)"},
+  ]
+};
+
+const PROVIDER_LABELS = {anthropic:"Claude (Anthropic)", openai:"GPT (OpenAI)", gemini:"Gemini (Google)"};
+
+// ============================================================
+// STATE
 // ============================================================
 let state = {
-  screen: "onboard",
-  tab: "chat",
-  userLevel: "A0",
-  userXP: 0,
-  completedLessons: [],
-  lessonIdx: 0,
-  quizIdx: 0,
-  quizAnswered: false,
-  lastChoice: -1,
-  lastCorrect: false,
-  chatHistory: [],
-  srsCards: JSON.parse(JSON.stringify(SRS_VOCAB)),
-  srsIdx: 0,
-  srsFlipped: false,
-  weakAreas: {},
-  totalCorrect: 0,
-  totalAnswered: 0,
-  loading: false,
+  screen:"onboard", tab:"chat",
+  userLevel:"A0", userXP:0,
+  completedLessons:[], lessonIdx:0,
+  quizIdx:0, quizAnswered:false, lastChoice:-1, lastCorrect:false,
+  chatHistory:[], loading:false,
+  srsCards:JSON.parse(JSON.stringify(SRS_VOCAB)), srsIdx:0, srsFlipped:false,
+  weakAreas:{}, totalCorrect:0, totalAnswered:0,
+  // LLM settings
+  provider:"anthropic",
+  model:"claude-sonnet-4-20250514",
+  providerStatus:{anthropic:"missing",openai:"missing",gemini:"missing"},
+  showSettings:false,
+  // Voice
+  voices:[], selectedVoiceIdx:0, voiceRate:1.0,
+  speaking:false,
 };
 
 // ============================================================
-// CLAUDE API CALL (via local proxy)
+// VOICE / TTS
 // ============================================================
-async function callClaude(systemPrompt, messages) {
+function initVoices() {
+  function load() {
+    const all = speechSynthesis.getVoices();
+    // Prefer French voices
+    const fr = all.filter(v => v.lang.startsWith('fr'));
+    state.voices = fr.length ? fr : all;
+    // Pick best French voice automatically
+    const preferred = fr.find(v => v.name.includes('Google') || v.name.includes('Microsoft')) || fr[0];
+    if (preferred) state.selectedVoiceIdx = state.voices.indexOf(preferred);
+  }
+  load();
+  speechSynthesis.onvoiceschanged = load;
+}
+
+function speak(text, lang='fr-FR') {
+  if (!text) return;
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = lang;
+  utt.rate = state.voiceRate;
+  if (state.voices.length) {
+    utt.voice = state.voices[state.selectedVoiceIdx] || state.voices[0];
+  }
+  utt.onstart = () => { state.speaking = true; };
+  utt.onend   = () => { state.speaking = false; render(); };
+  utt.onerror = () => { state.speaking = false; };
+  speechSynthesis.speak(utt);
+  state.speaking = true;
+  render();
+}
+
+function speakCustom() {
+  const inp = document.getElementById('customSpeakInput');
+  if (inp && inp.value.trim()) speak(inp.value.trim());
+}
+
+// Extract French text from a message (heuristic: lines in latin script)
+function extractFrench(text) {
+  const lines = text.split(/\n/);
+  const fr = lines.filter(l => /[a-zA-ZéèêëàâùûüîïôœçÉÈÊËÀÂÙÛÜÎÏÔŒÇ]{3,}/.test(l) && !/[\u0600-\u06FF]/.test(l));
+  return fr.join(' ').trim() || text.slice(0,200);
+}
+
+// ============================================================
+// MULTI-LLM API CALL
+// ============================================================
+async function callLLM(systemPrompt, messages) {
   try {
     const res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
       body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
+        provider  : state.provider,
+        model     : state.model,
         max_tokens: 1000,
-        system: systemPrompt,
-        messages: messages
+        system    : systemPrompt,
+        messages  : messages
       })
     });
     const data = await res.json();
-    if (data.error) return `⚠️ خطأ: ${data.error}`;
-    if (data.content && data.content[0]) return data.content[0].text;
+    if (data.error) {
+      const msg = typeof data.error === 'object' ? (data.error.message || JSON.stringify(data.error)) : data.error;
+      return `⚠️ خطأ: ${msg}`;
+    }
+    // Anthropic format
+    if (data.content?.[0]?.text) return data.content[0].text;
+    // OpenAI format
+    if (data.choices?.[0]?.message?.content) return data.choices[0].message.content;
+    // Gemini format
+    if (data.candidates?.[0]?.content?.parts?.[0]?.text) return data.candidates[0].content.parts[0].text;
     return "عذراً، حدث خطأ غير متوقع.";
-  } catch (e) {
+  } catch(e) {
     return "تعذّر الاتصال بالخادم. تأكد أن السيرفر يعمل (npm start).";
   }
 }
 
+async function fetchProviderStatus() {
+  try {
+    const r = await fetch('/api/providers');
+    const data = await r.json();
+    state.providerStatus = data;
+    render();
+  } catch(e) {}
+}
+
 const AGENT_SYSTEM = `أنت مدرّس فرنسية خبير ومتخصص في تعليم الناطقين بالعربية.
-
-قواعد صارمة:
+قواعد:
 1. اشرح دائماً بالعربية الواضحة
-2. استخدم الفرنسية للأمثلة والتدريب فقط
-3. قارن قواعد الفرنسية بالعربية لتسهيل الفهم
-4. صحّح الأخطاء بلطف مع شرح السبب
-5. كن مشجعاً وموجزاً (لا تطوّل بدون حاجة)
-6. أضف ملاحظات ثقافية عند المناسبة
-7. إذا كتب المستخدم بالفرنسية، صحّح الأخطاء أولاً ثم أجب
-
+2. استخدم الفرنسية للأمثلة فقط
+3. قارن قواعد الفرنسية بالعربية
+4. صحّح الأخطاء بلطف مع الشرح
+5. كن مشجعاً وموجزاً
+6. إذا كتب المستخدم بالفرنسية، صحّح أولاً ثم أجب
 مستوى المتعلم: `;
 
 // ============================================================
-// RENDER FUNCTIONS
+// RENDER
 // ============================================================
 function render() {
   const root = document.getElementById("root");
   if (state.screen === "onboard") { root.innerHTML = renderOnboard(); return; }
-  root.innerHTML = renderHeader() + renderTabs() + renderTabContent();
-  if (state.tab === "chat") setTimeout(scrollChat, 50);
+  root.innerHTML =
+    renderHeader() + renderTabs() + renderTabContent() +
+    (state.showSettings ? renderSettingsModal() : '');
 }
 
 function renderHeader() {
+  const provClass = `llm-${state.provider}`;
+  const provLabel = PROVIDER_LABELS[state.provider] || state.provider;
   const xpPct = Math.min(100, state.userXP % 100);
   return `<div class="header">
     <div>
       <div class="logo">🇫🇷 <span>FrenchBot</span> للعرب</div>
-      <div class="xp-bar-wrap">
+      <div class="xp-row">
         <span>${state.userXP} XP</span>
         <div class="xp-bar"><div class="xp-fill" style="width:${xpPct}%"></div></div>
         <span>${state.completedLessons.length} درس ✓</span>
       </div>
     </div>
-    <div class="level-badge">${state.userLevel}</div>
+    <div class="header-right">
+      <span class="llm-badge ${provClass}">⚡ ${provLabel}</span>
+      <span class="level-badge">${state.userLevel}</span>
+      <button class="settings-btn" onclick="toggleSettings()" title="الإعدادات">⚙️</button>
+    </div>
   </div>`;
 }
 
 function renderTabs() {
-  const tabs = [
-    {id:"chat", label:"💬 محادثة"},
-    {id:"lesson", label:"📖 درس"},
-    {id:"quiz", label:"✏️ اختبار"},
-    {id:"vocab", label:"🔤 مفردات"},
-    {id:"progress", label:"📊 تقدّمي"},
-  ];
-  return `<div class="tabs">${tabs.map(t =>
-    `<button class="tab ${state.tab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.label}</button>`
-  ).join('')}</div>`;
+  const tabs = [{id:"chat",label:"💬 محادثة"},{id:"lesson",label:"📖 درس"},{id:"quiz",label:"✏️ اختبار"},{id:"vocab",label:"🔤 مفردات"},{id:"progress",label:"📊 تقدّمي"}];
+  return `<div class="tabs">${tabs.map(t=>`<button class="tab ${state.tab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`).join('')}</div>`;
 }
 
 function renderTabContent() {
-  switch (state.tab) {
-    case "chat": return renderChat();
-    case "lesson": return renderLesson();
-    case "quiz": return renderQuiz();
-    case "vocab": return renderVocab();
+  switch(state.tab){
+    case "chat":     return renderChat();
+    case "lesson":   return renderLesson();
+    case "quiz":     return renderQuiz();
+    case "vocab":    return renderVocab();
     case "progress": return renderProgress();
   }
 }
 
 // ── CHAT ──
 function renderChat() {
-  const msgs = state.chatHistory.map(m => {
-    if (m.role === 'user') {
-      return `<div class="msg user">${escHtml(m.content)}</div>`;
-    }
-    return `<div class="msg agent">${escHtml(m.content)}<div class="msg-tts"><button class="speak-btn" data-text="${attrEsc(m.content)}" onclick="speak(this.dataset.text,this)">🔊 استمع</button></div></div>`;
+  const msgs = state.chatHistory.map((m,i) => {
+    const cls = m.role === 'user' ? 'user' : 'agent';
+    const speakIcon = m.role === 'assistant'
+      ? `<button class="speak-btn fr" onclick="speakMsg(${i})" title="استمع للفرنسية في هذه الرسالة">🔊</button>` : '';
+    return `<div class="msg ${cls}">${speakIcon}${escHtml(m.content)}</div>`;
   }).join('');
-  const loader = state.loading
-    ? `<div class="msg agent loading"><span class="dots"><span></span><span></span><span></span></span> يفكّر...</div>`
-    : '';
-  return `<div class="card">
+  const loader = state.loading ? `<div class="msg agent loading"><span class="dots"><span></span><span></span><span></span></span> يفكّر...</div>` : '';
+  return `
+  <div class="card">
     <div class="card-title">💬 تحدّث مع مدرّسك الفرنسي</div>
     <div class="chat-wrap" id="chatbox">${msgs}${loader}</div>
     <div class="chat-input-row">
       <input class="chat-input" id="chatIn" placeholder="اكتب بالعربية أو الفرنسية..." onkeydown="chatKey(event)"/>
-      <button class="send-btn" id="sendBtn" onclick="sendChat()" ${state.loading ? 'disabled' : ''}>إرسال ↑</button>
+      <button class="send-btn" onclick="sendChat()" ${state.loading?'disabled':''}>إرسال ↑</button>
     </div>
   </div>
-  <div class="hint-card">
-    💡 جرّب: "علّمني أيام الأسبوع" · "Bonjour, je suis Ahmed" (صحّح لي) · "ما الفرق بين tu و vous؟"
-  </div>
-  <div class="tts-panel">
-    <span style="font-size:13px;color:#4A6CF7;white-space:nowrap;font-weight:600">🔊 انطق:</span>
-    <input class="tts-panel-input" id="ttsInput" placeholder="اكتب أي كلمة أو جملة فرنسية واستمع..." onkeydown="if(event.key==='Enter')speakFromInput()"/>
-    <button class="tts-panel-btn" onclick="speakFromInput()">استمع ▶</button>
+  ${renderVoiceBar()}
+  <div class="hint-card">💡 جرّب: "علّمني أيام الأسبوع" · "صحّح: Je suis allé hier au marché" · "ما الفرق بين tu و vous؟"</div>`;
+}
+
+// ── VOICE BAR ──
+function renderVoiceBar() {
+  const voiceOpts = state.voices.map((v,i)=>`<option value="${i}" ${i===state.selectedVoiceIdx?'selected':''}>${v.name} (${v.lang})</option>`).join('');
+  const noVoice = !state.voices.length ? `<span style="font-size:11px;color:#E57373">⚠️ لا توجد أصوات فرنسية — قد يحتاج متصفحك لتنزيل حزمة اللغة</span>` : '';
+  return `<div class="voice-bar">
+    <span style="font-size:15px">🔊</span>
+    <label>الصوت:</label>
+    ${state.voices.length
+      ? `<select class="voice-select" onchange="state.selectedVoiceIdx=+this.value">${voiceOpts}</select>`
+      : noVoice}
+    <label>السرعة:</label>
+    <input type="range" class="voice-speed" min="0.5" max="1.5" step="0.1" value="${state.voiceRate}"
+      oninput="state.voiceRate=+this.value;document.getElementById('rateVal').textContent=this.value">
+    <span id="rateVal" style="font-size:11px;min-width:24px">${state.voiceRate}</span>
+    <input class="speak-text-input" id="customSpeakInput" placeholder="اكتب فرنسي واضغط ▶" direction="ltr"/>
+    <button class="voice-speak-btn" onclick="speakCustom()">▶ استمع</button>
   </div>`;
 }
 
 // ── LESSON ──
 function renderLesson() {
   const lessons = CURRICULUM[state.userLevel] || [];
-  if (!lessons.length) return `<div class="card"><p style="color:#888;text-align:center;padding:20px">لا توجد دروس لهذا المستوى — استخدم المحادثة!</p></div>`;
+  if (!lessons.length) return `<div class="card"><p style="color:#888;text-align:center;padding:20px">استخدم المحادثة!</p></div>`;
   const lesson = lessons[state.lessonIdx % lessons.length];
   const isDone = state.completedLessons.includes(lesson.id);
   return `
   <div class="card">
-    <div class="card-title">📖 ${lesson.title} ${isDone ? '✅' : ''}</div>
-    <div class="section-label">المفردات الأساسية</div>
-    ${lesson.vocab.map(v => `
-      <div class="lesson-block">
-        <div class="lesson-french fr-text">${v.fr} <button class="speak-btn" data-text="${attrEsc(v.fr)}" onclick="speak(this.dataset.text,this)">🔊</button></div>
+    <div class="card-title">📖 ${lesson.title} ${isDone?'✅':''}</div>
+    <div class="section-label">المفردات</div>
+    ${lesson.vocab.map(v=>`
+    <div class="lesson-block">
+      <div class="lesson-text">
+        <div class="lesson-french fr-text">${v.fr}</div>
         <div class="lesson-arabic">${v.ar}</div>
-        <div class="lesson-pron">/${v.pron}/</div>
-      </div>`).join('')}
+        <div class="lesson-pron">🔊 /${v.pron}/</div>
+      </div>
+      <div class="lesson-speak">
+        <button class="speak-btn fr" onclick="speak('${v.fr.replace(/'/g,"\\'")}')">🔊</button>
+      </div>
+    </div>`).join('')}
   </div>
   <div class="card">
     <div class="card-title">📝 القاعدة النحوية</div>
     <div class="tip-box grammar" style="white-space:pre-line">${lesson.grammar}</div>
-    <div class="section-label" style="margin-top:12px">🔊 نصيحة النطق</div>
+    <div class="section-label" style="margin-top:10px">🔊 نصيحة النطق</div>
     <div class="tip-box">${lesson.pron_tip}</div>
   </div>
   <div class="card">
-    <div class="card-title">✨ مثال تطبيقي</div>
-    <div style="font-size:19px;font-weight:600;color:#4A6CF7;direction:ltr;padding:10px 0;border-bottom:1px solid #E0E3FF;margin-bottom:8px">
-      ${lesson.example.fr}
-      <button class="speak-btn" data-text="${attrEsc(lesson.example.fr)}" onclick="speak(this.dataset.text,this)" style="font-size:13px;margin-right:10px;padding:4px 12px">🔊 استمع</button>
-    </div>
-    <div style="font-size:14px;color:#555;padding:4px 0">${lesson.example.ar}</div>
+    <div class="card-title">✨ مثال — <button class="speak-btn fr" onclick="speak('${lesson.example.fr.replace(/'/g,"\\'")}')">🔊</button></div>
+    <div style="font-size:19px;font-weight:600;color:#4A6CF7;direction:ltr;padding:8px 0;border-bottom:1px solid #DDE0FF;margin-bottom:7px">${lesson.example.fr}</div>
+    <div style="font-size:13px;color:#555">${lesson.example.ar}</div>
   </div>
-  ${lesson.cultural ? `<div class="card">
-    <div class="card-title">🗼 ملاحظة ثقافية</div>
-    <div class="tip-box" style="background:#FFF8F0;border-color:#FFD9A0">${lesson.cultural}</div>
-  </div>` : ''}
-  <div style="display:flex;gap:8px;margin-bottom:12px">
+  ${lesson.cultural?`<div class="card"><div class="card-title">🗼 ملاحظة ثقافية</div><div class="tip-box" style="background:#FFF8F0;border-color:#FFD9A0">${lesson.cultural}</div></div>`:''}
+  <div style="display:flex;gap:7px;margin-bottom:10px">
     <button class="next-btn" onclick="prevLesson()">→ السابق</button>
-    <button class="next-btn green" style="flex:1" onclick="completeLesson('${lesson.id}')">${isDone ? '✅ مكتمل' : '✓ أتممت الدرس (+10 XP)'}</button>
+    <button class="next-btn green" style="flex:1" onclick="completeLesson('${lesson.id}')">${isDone?'✅ مكتمل':'✓ أتممت الدرس (+10 XP)'}</button>
     <button class="next-btn" onclick="nextLesson()">← التالي</button>
   </div>`;
 }
 
 // ── QUIZ ──
 function renderQuiz() {
-  const allQ = Object.values(CURRICULUM).flatMap(lvl => lvl.flatMap(l => l.quiz));
-  // Filter to current level
-  const levelQ = (CURRICULUM[state.userLevel] || []).flatMap(l => l.quiz);
-  if (!levelQ.length) return `<div class="card"><p style="color:#888;text-align:center;padding:20px">أكمل درساً أولاً لتفعيل الاختبار!</p></div>`;
+  const levelQ = (CURRICULUM[state.userLevel]||[]).flatMap(l=>l.quiz);
+  if (!levelQ.length) return `<div class="card"><p style="color:#888;text-align:center;padding:20px">أكمل درساً أولاً!</p></div>`;
   const q = levelQ[state.quizIdx % levelQ.length];
-  const pct = state.totalAnswered ? Math.round(100 * state.totalCorrect / state.totalAnswered) : 0;
-  const optsHTML = q.opts.map((o, i) => {
-    let style = "";
-    if (state.quizAnswered) {
-      if (i === q.ans) style = "background:#D1FAE5;border-color:#10B981;color:#065F46;font-weight:500";
-      else if (i === state.lastChoice) style = "background:#FEE2E2;border-color:#EF4444;color:#991B1B";
+  const pct = state.totalAnswered ? Math.round(100*state.totalCorrect/state.totalAnswered) : 0;
+  const optsHTML = q.opts.map((o,i)=>{
+    let style='';
+    if(state.quizAnswered){
+      if(i===q.ans) style='background:#D1FAE5;border-color:#10B981;color:#065F46;font-weight:500';
+      else if(i===state.lastChoice) style='background:#FEE2E2;border-color:#EF4444;color:#991B1B';
     }
-    return `<button class="quiz-opt" ${state.quizAnswered ? 'disabled' : ''} style="${style}"
-      onclick="answerQuiz(${i},${q.ans},'${q.exp.replace(/'/g, "&#39;")}')">${o}</button>`;
+    return `<button class="quiz-opt" ${state.quizAnswered?'disabled':''} style="${style}"
+      onclick="answerQuiz(${i},${q.ans},'${q.exp.replace(/'/g,"&#39;")}')">${o}</button>`;
   }).join('');
   return `<div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <div class="card-title" style="margin:0">✏️ سؤال ${(state.quizIdx % levelQ.length) + 1} / ${levelQ.length}</div>
-      <span style="font-size:13px;background:#F0F4FF;padding:4px 10px;border-radius:20px;color:#4A6CF7">دقة: ${pct}%</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="card-title" style="margin:0">✏️ سؤال ${state.quizIdx%levelQ.length+1}/${levelQ.length}</div>
+      <span style="font-size:12px;background:#F0F2FF;padding:3px 9px;border-radius:20px;color:#4A6CF7">دقة: ${pct}%</span>
     </div>
     <div class="quiz-q">${q.q}</div>
     <div class="quiz-opts">${optsHTML}</div>
-    ${state.quizAnswered ? `
-      <div class="quiz-feedback ${state.lastCorrect ? 'ok' : 'bad'}">
-        ${state.lastCorrect ? '✅ ممتاز! ' : '❌ '}${q.exp}
-      </div>
-      <button class="next-btn" onclick="nextQuiz()">السؤال التالي ←</button>` : ''}
+    ${state.quizAnswered?`<div class="quiz-feedback ${state.lastCorrect?'ok':'bad'}">${state.lastCorrect?'✅ ممتاز! ':'❌ '}${q.exp}</div>
+    <button class="next-btn" style="margin-top:10px" onclick="nextQuiz()">التالي ←</button>`:''}
   </div>`;
 }
 
 // ── VOCAB SRS ──
 function renderVocab() {
   const card = state.srsCards[state.srsIdx % state.srsCards.length];
-  const sortedCards = [...state.srsCards].sort((a, b) => a.level - b.level);
   return `<div class="card">
-    <div class="card-title">🔤 بطاقات المفردات — تكرار متباعد</div>
-    <div class="srs-card-face">
-      <div class="srs-fr">
-        ${card.fr}
-        <button class="speak-btn" data-text="${attrEsc(card.fr)}" onclick="speak(this.dataset.text,this)" style="font-size:14px;padding:4px 12px;margin-right:8px">🔊</button>
+    <div class="card-title">🔤 بطاقات المفردات (تكرار متباعد)</div>
+    <div class="srs-face">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="srs-fr">${card.fr}</div>
+        <button class="speak-btn fr" onclick="speak('${card.fr.replace(/'/g,"\\'")}')">🔊</button>
       </div>
       ${state.srsFlipped
-        ? `<div class="srs-ar">${card.ar}</div><div class="srs-pron">🔊 /${card.pron}/</div>`
-        : `<div class="srs-ar" style="opacity:.35;font-style:italic">اضغط الزر أدناه لترى الترجمة</div>`}
+        ? `<div class="srs-ar">${card.ar}</div><div class="srs-pron">/${card.pron}/</div>`
+        : `<div class="srs-ar" style="opacity:.3;font-style:italic">اضغط اقلب لترى الترجمة</div>`}
     </div>
     ${!state.srsFlipped
       ? `<div style="text-align:center"><button class="next-btn" onclick="flipSRS()">اقلب البطاقة 🔄</button></div>`
       : `<div class="srs-btns">
           <button class="srs-btn srs-hard" onclick="rateSRS(0)">صعبة 😓</button>
-          <button class="srs-btn srs-med" onclick="rateSRS(1)">متوسطة 🤔</button>
+          <button class="srs-btn srs-med"  onclick="rateSRS(1)">متوسطة 🤔</button>
           <button class="srs-btn srs-easy" onclick="rateSRS(2)">سهلة 😊</button>
         </div>`}
-    <div style="text-align:center;font-size:12px;color:#888;margin-top:10px">
-      ${state.srsIdx % state.srsCards.length + 1} / ${state.srsCards.length} بطاقة
-    </div>
-  </div>
-  <div class="card" style="font-size:13px;color:#666;line-height:1.8">
-    <div class="card-title" style="font-size:14px">💡 كيف يعمل التكرار المتباعد؟</div>
-    البطاقات الصعبة → ستراها مرة أخرى قريباً جداً<br>
-    البطاقات المتوسطة → ستراها بعد بضع بطاقات<br>
-    البطاقات السهلة → ستراها لاحقاً بعد أن تُراجع الصعبة<br><br>
-    هذا الأسلوب (Spaced Repetition) أثبت علمياً أنه أفضل طريقة لحفظ المفردات!
+    <div style="text-align:center;font-size:11px;color:#aaa;margin-top:10px">${state.srsIdx%state.srsCards.length+1} / ${state.srsCards.length}</div>
   </div>`;
 }
 
 // ── PROGRESS ──
 function renderProgress() {
-  const pct = state.totalAnswered ? Math.round(100 * state.totalCorrect / state.totalAnswered) : 0;
-  const topWeak = Object.entries(state.weakAreas).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  const levels = ["A0", "A1", "A2", "B1"];
+  const pct = state.totalAnswered ? Math.round(100*state.totalCorrect/state.totalAnswered) : 0;
+  const topWeak = Object.entries(state.weakAreas).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const levels = ["A0","A1","A2","B1"];
   return `<div class="card">
     <div class="card-title">📊 إحصائياتي</div>
     <div class="prog-grid">
       <div class="stat-card"><div class="stat-num">${state.completedLessons.length}</div><div class="stat-lbl">درس مكتمل</div></div>
       <div class="stat-card"><div class="stat-num">${state.userXP}</div><div class="stat-lbl">نقطة XP</div></div>
       <div class="stat-card"><div class="stat-num">${pct}%</div><div class="stat-lbl">دقة الاختبارات</div></div>
-      <div class="stat-card"><div class="stat-num">${state.userLevel}</div><div class="stat-lbl">مستواك الحالي</div></div>
+      <div class="stat-card"><div class="stat-num">${state.userLevel}</div><div class="stat-lbl">مستواك</div></div>
     </div>
   </div>
-  ${topWeak.length ? `<div class="card">
-    <div class="card-title">⚠️ مواضيع تحتاج مراجعة</div>
-    <ul class="weak-list">
-      ${topWeak.map(([t, c]) => `<li><span>${t}</span><span class="weak-pct">${c} خطأ</span></li>`).join('')}
-    </ul>
-    <div style="margin-top:10px;text-align:center">
-      <button class="next-btn" onclick="switchTab('chat');setTimeout(()=>{document.getElementById('chatIn').value='ساعدني في مراجعة نقاط ضعفي';sendChat();},100)">
-        راجع نقاط ضعفي مع المدرّس ↗
-      </button>
-    </div>
-  </div>` : ''}
+  ${topWeak.length?`<div class="card"><div class="card-title">⚠️ مواضيع تحتاج مراجعة</div>
+    <ul class="weak-list">${topWeak.map(([t,c])=>`<li><span>${t}</span><span class="weak-pct">${c} خطأ</span></li>`).join('')}</ul>
+  </div>`:''}
   <div class="card">
     <div class="card-title">🗺️ خارطة التعلّم</div>
-    ${levels.map(l => {
-      const done = (CURRICULUM[l] || []).filter(ls => state.completedLessons.includes(ls.id)).length;
-      const total = (CURRICULUM[l] || []).length;
-      const p = total ? Math.round(100 * done / total) : 0;
-      const isCurrent = l === state.userLevel;
-      return `<div style="margin-bottom:14px">
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
-          <span style="font-weight:${isCurrent ? 600 : 400};color:${isCurrent ? '#4A6CF7' : '#444'}">${l}${isCurrent ? ' ← مستواك' : ''}</span>
-          <span style="color:#888">${done}/${total} درس</span>
+    ${levels.map(l=>{
+      const done = (CURRICULUM[l]||[]).filter(ls=>state.completedLessons.includes(ls.id)).length;
+      const total = (CURRICULUM[l]||[]).length;
+      const p = total?Math.round(100*done/total):0;
+      const cur = l===state.userLevel;
+      return `<div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+          <span style="font-weight:${cur?600:400};color:${cur?'#4A6CF7':'#444'}">${l}${cur?' ← مستواك':''}</span>
+          <span style="color:#888">${done}/${total}</span>
         </div>
-        <div style="height:10px;background:#F0F2FF;border-radius:5px;overflow:hidden">
-          <div style="height:100%;width:${p}%;background:${isCurrent ? '#4A6CF7' : '#10B981'};border-radius:5px;transition:width .5s"></div>
-        </div>
-      </div>`;
+        <div style="height:9px;background:#F0F2FF;border-radius:5px;overflow:hidden">
+          <div style="height:100%;width:${p}%;background:${cur?'#4A6CF7':'#10B981'};border-radius:5px;transition:width .5s"></div>
+        </div></div>`;
     }).join('')}
   </div>
   <div class="card" style="text-align:center">
     <div class="card-title" style="justify-content:center">🎯 غيّر مستواك</div>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-      ${levels.map(l => `<button onclick="changeLevel('${l}')" style="padding:8px 18px;border:2px solid ${l===state.userLevel?'#4A6CF7':'#E0E3FF'};border-radius:8px;background:${l===state.userLevel?'#EEF2FF':'#fff'};color:${l===state.userLevel?'#4A6CF7':'#444'};cursor:pointer;font-weight:${l===state.userLevel?600:400};font-family:inherit;font-size:14px">${l}</button>`).join('')}
+    <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap">
+      ${levels.map(l=>`<button onclick="changeLevel('${l}')"
+        style="padding:7px 16px;border:2px solid ${l===state.userLevel?'#4A6CF7':'#DDE0FF'};border-radius:8px;
+               background:${l===state.userLevel?'#EEF2FF':'#fff'};color:${l===state.userLevel?'#4A6CF7':'#444'};
+               cursor:pointer;font-weight:${l===state.userLevel?600:400};font-family:inherit;font-size:13px">${l}</button>`).join('')}
     </div>
   </div>`;
+}
+
+// ── SETTINGS MODAL ──
+function renderSettingsModal() {
+  const models = LLM_MODELS[state.provider] || [];
+  const providerOpts = Object.entries(PROVIDER_LABELS).map(([k,v])=>`<option value="${k}" ${k===state.provider?'selected':''}>${v}</option>`).join('');
+  const modelOpts = models.map(m=>`<option value="${m.id}" ${m.id===state.model?'selected':''}>${m.label}</option>`).join('');
+  const statusDot = (p) => {
+    const s = state.providerStatus[p] || 'missing';
+    return `<span class="dot ${s==='configured'?'ok':'missing'}"></span><span style="color:${s==='configured'?'#10B981':'#EF4444'}">${s==='configured'?'مُفعَّل ✓':'لا يوجد مفتاح'}</span>`;
+  };
+  return `<div class="modal-overlay" onclick="closeSettingsOutside(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2>⚙️ الإعدادات <button class="modal-close" onclick="toggleSettings()">✕</button></h2>
+
+      <div class="field-group">
+        <label>🤖 نموذج الذكاء الاصطناعي</label>
+        <select onchange="onProviderChange(this.value)">${providerOpts}</select>
+        <div class="provider-status" style="margin-top:6px">${statusDot(state.provider)}</div>
+      </div>
+
+      <div class="field-group">
+        <label>📦 الإصدار</label>
+        <select onchange="state.model=this.value">${modelOpts}</select>
+        <div class="model-hint" id="modelHint">${getModelHint(state.provider)}</div>
+      </div>
+
+      <div class="field-group" style="background:#F8F9FF;border:1px solid #DDE0FF;border-radius:10px;padding:12px">
+        <label style="margin-bottom:8px;display:block">🔑 حالة المفاتيح في .env</label>
+        ${Object.entries(PROVIDER_LABELS).map(([k,v])=>`
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px">
+            <span>${v}</span><div class="provider-status" style="margin:0">${statusDot(k)}</div>
+          </div>`).join('')}
+        <div style="font-size:11px;color:#888;margin-top:8px;line-height:1.6">
+          لإضافة مفتاح: افتح ملف <code style="background:#EEF2FF;padding:1px 5px;border-radius:4px">.env</code> في مجلد المشروع وأضف المفتاح المناسب.
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="toggleSettings()">✓ حفظ وإغلاق</button>
+    </div>
+  </div>`;
+}
+
+function getModelHint(provider) {
+  const hints = {
+    anthropic:"Claude Sonnet موصى به للتعلّم: متوازن في الجودة والسرعة والتكلفة.",
+    openai:"GPT-4o موصى به: متعدد اللغات ممتاز، يفهم الفرنسية والعربية بشكل رائع.",
+    gemini:"Gemini 1.5 Flash موصى به: سريع جداً ومجاني مع حصة يومية كبيرة."
+  };
+  return hints[provider] || '';
 }
 
 // ── ONBOARD ──
 function renderOnboard() {
   return `<div class="app"><div class="card onboard">
-    <div style="font-size:52px;margin-bottom:14px">🇫🇷</div>
+    <div style="font-size:50px;margin-bottom:12px">🇫🇷</div>
     <h2>تعلّم الفرنسية بالعربية</h2>
-    <p>مرحباً! أنا مدرّسك الشخصي للفرنسية 🎓<br>
-    صُمِّمت خصيصاً للناطقين بالعربية.<br>
-    اختر مستواك الحالي لنبدأ رحلتنا معاً.</p>
+    <p>مرحباً! أنا مدرّسك الشخصي للفرنسية 🎓<br>صُمِّمت خصيصاً للناطقين بالعربية.<br>اختر مستواك لنبدأ!</p>
     <div class="level-grid">
-      ${[
-        {l:"A0", desc:"مبتدئ تماماً", sub:"لم أتعلم الفرنسية قط"},
-        {l:"A1", desc:"مبتدئ", sub:"أعرف بعض الكلمات"},
-        {l:"A2", desc:"أساسي", sub:"أستطيع جمل بسيطة"},
-        {l:"B1", desc:"متوسط", sub:"أتحدث لكن أحتاج تطوير"},
-      ].map(x => `<button class="level-btn" onclick="startApp('${x.l}')">
-        <strong>${x.l}</strong>
-        <span style="font-weight:500;display:block;margin-bottom:3px">${x.desc}</span>
-        <span style="font-size:12px;color:#888">${x.sub}</span>
-      </button>`).join('')}
+      ${[{l:"A0",d:"مبتدئ تماماً",s:"لم أتعلم الفرنسية قط"},{l:"A1",d:"مبتدئ",s:"أعرف بعض الكلمات"},{l:"A2",d:"أساسي",s:"أستطيع جمل بسيطة"},{l:"B1",d:"متوسط",s:"أتحدث لكن أحتاج تطوير"}]
+        .map(x=>`<button class="level-btn" onclick="startApp('${x.l}')"><strong>${x.l}</strong><span style="font-weight:500;display:block">${x.d}</span><span style="font-size:11px;color:#888">${x.s}</span></button>`).join('')}
     </div>
-    <p style="font-size:12px;color:#aaa">يمكنك تغيير المستوى لاحقاً من لوحة التقدم</p>
+    <p style="font-size:11px;color:#bbb">يمكنك تغيير المستوى والنموذج لاحقاً من ⚙️</p>
   </div></div>`;
 }
 
@@ -599,16 +694,21 @@ function renderOnboard() {
 function startApp(level) {
   state.userLevel = level;
   state.screen = "main";
-  state.chatHistory = [{
-    role: "assistant",
-    content: `أهلاً وسهلاً! 😊\n\nأنا مدرّسك للفرنسية، وسأساعدك تدريجياً من مستوى ${level} وصولاً إلى B1.\n\nيمكنك:\n• طرح أي سؤال عن قواعد الفرنسية\n• كتابة جملة بالفرنسية وسأصحّح لك\n• طلب درس في موضوع معين\n• ممارسة محادثة قصيرة بالفرنسية\n\nبماذا تريد أن تبدأ اليوم؟ 🎯`
-  }];
+  state.chatHistory = [{role:"assistant", content:`أهلاً وسهلاً! 😊\n\nأنا مدرّسك للفرنسية (المستوى ${level}).\n\nيمكنك:\n• طرح أي سؤال عن الفرنسية\n• كتابة جملة وسأصحّح لك\n• طلب درس في موضوع معين\n• الضغط على 🔊 في أي رسالة للاستماع\n\nبماذا تريد أن تبدأ؟ 🎯`}];
+  fetchProviderStatus();
   render();
 }
 
-function switchTab(tab) {
-  state.tab = tab;
-  state.quizAnswered = false;
+function switchTab(tab) { state.tab=tab; state.quizAnswered=false; render(); if(tab==="chat") setTimeout(scrollChat,50); }
+
+function toggleSettings() { state.showSettings=!state.showSettings; render(); }
+function closeSettingsOutside(e) { if(e.target.classList.contains('modal-overlay')) toggleSettings(); }
+
+function onProviderChange(provider) {
+  state.provider = provider;
+  const models = LLM_MODELS[provider] || [];
+  state.model = models[0]?.id || '';
+  document.querySelector('.modal select:nth-child(1)') && render();
   render();
 }
 
@@ -617,154 +717,58 @@ async function sendChat() {
   const txt = inp.value.trim();
   if (!txt || state.loading) return;
   inp.value = "";
-  state.chatHistory.push({role: "user", content: txt});
-  state.loading = true;
-  render();
-  scrollChat();
-
-  const sys = AGENT_SYSTEM + state.userLevel +
-    `\nالدروس المكتملة: ${state.completedLessons.length}` +
-    `\nنقاط الضعف: ${JSON.stringify(Object.keys(state.weakAreas).slice(0,3))}`;
-
-  // Send last 10 messages for context
-  const messages = state.chatHistory.slice(-10).map(m => ({role: m.role, content: m.content}));
-
-  const response = await callClaude(sys, messages);
+  state.chatHistory.push({role:"user", content:txt});
+  state.loading = true; render(); scrollChat();
+  const sys = AGENT_SYSTEM + state.userLevel + `\nالدروس: ${state.completedLessons.length}\nنقاط الضعف: ${JSON.stringify(Object.keys(state.weakAreas).slice(0,3))}`;
+  const msgs = state.chatHistory.slice(-10).map(m=>({role:m.role, content:m.content}));
+  const response = await callLLM(sys, msgs);
   state.loading = false;
-  state.chatHistory.push({role: "assistant", content: response});
+  state.chatHistory.push({role:"assistant", content:response});
   state.userXP += 2;
-  render();
-  scrollChat();
+  render(); scrollChat();
 }
 
-function chatKey(e) { if (e.key === "Enter") sendChat(); }
-
-function scrollChat() {
-  const c = document.getElementById("chatbox");
-  if (c) c.scrollTop = c.scrollHeight;
+function speakMsg(idx) {
+  const msg = state.chatHistory[idx];
+  if (!msg) return;
+  const frText = extractFrench(msg.content);
+  if (frText) speak(frText);
 }
 
-function nextLesson() {
-  const lessons = CURRICULUM[state.userLevel] || [];
-  state.lessonIdx = (state.lessonIdx + 1) % Math.max(1, lessons.length);
-  render();
-}
-function prevLesson() {
-  const lessons = CURRICULUM[state.userLevel] || [];
-  state.lessonIdx = (state.lessonIdx - 1 + lessons.length) % Math.max(1, lessons.length);
-  render();
-}
-function completeLesson(id) {
-  if (!state.completedLessons.includes(id)) {
-    state.completedLessons.push(id);
-    state.userXP += 10;
-  }
-  nextLesson();
-}
-function changeLevel(level) {
-  state.userLevel = level;
-  state.lessonIdx = 0;
-  state.quizIdx = 0;
-  render();
-}
+function chatKey(e) { if(e.key==="Enter") sendChat(); }
+function scrollChat() { const c=document.getElementById("chatbox"); if(c) c.scrollTop=c.scrollHeight; }
+
+function nextLesson() { const l=CURRICULUM[state.userLevel]||[]; state.lessonIdx=(state.lessonIdx+1)%Math.max(1,l.length); render(); }
+function prevLesson() { const l=CURRICULUM[state.userLevel]||[]; state.lessonIdx=(state.lessonIdx-1+l.length)%Math.max(1,l.length); render(); }
+function completeLesson(id) { if(!state.completedLessons.includes(id)){state.completedLessons.push(id);state.userXP+=10;} nextLesson(); }
+function changeLevel(level) { state.userLevel=level; state.lessonIdx=0; state.quizIdx=0; render(); }
 
 function answerQuiz(choice, correct, exp) {
-  if (state.quizAnswered) return;
-  state.quizAnswered = true;
-  state.lastChoice = choice;
-  state.lastCorrect = choice === correct;
-  state.totalAnswered++;
-  if (state.lastCorrect) {
-    state.totalCorrect++;
-    state.userXP += 5;
-  } else {
-    const levelQ = (CURRICULUM[state.userLevel] || []).flatMap(l => l.quiz);
-    const q = levelQ[state.quizIdx % levelQ.length];
-    const topic = q.q.slice(0, 22);
-    state.weakAreas[topic] = (state.weakAreas[topic] || 0) + 1;
-  }
+  if(state.quizAnswered) return;
+  state.quizAnswered=true; state.lastChoice=choice; state.lastCorrect=choice===correct; state.totalAnswered++;
+  if(state.lastCorrect){state.totalCorrect++;state.userXP+=5;}
+  else{const levelQ=(CURRICULUM[state.userLevel]||[]).flatMap(l=>l.quiz);const q=levelQ[state.quizIdx%levelQ.length];state.weakAreas[q.q.slice(0,22)]=(state.weakAreas[q.q.slice(0,22)]||0)+1;}
   render();
 }
-function nextQuiz() {
-  const levelQ = (CURRICULUM[state.userLevel] || []).flatMap(l => l.quiz);
-  state.quizIdx = (state.quizIdx + 1) % Math.max(1, levelQ.length);
-  state.quizAnswered = false;
+function nextQuiz(){const l=(CURRICULUM[state.userLevel]||[]).flatMap(x=>x.quiz);state.quizIdx=(state.quizIdx+1)%Math.max(1,l.length);state.quizAnswered=false;render();}
+
+function flipSRS(){state.srsFlipped=true;render();}
+function rateSRS(rating){
+  const c=state.srsCards[state.srsIdx%state.srsCards.length];
+  c.level=Math.max(0,Math.min(5,c.level+rating-1));
+  state.srsCards.sort((a,b)=>a.level-b.level);
+  state.srsIdx=(state.srsIdx+1)%state.srsCards.length;
+  state.srsFlipped=false;
+  if(rating===2)state.userXP+=1;
   render();
 }
 
-function flipSRS() { state.srsFlipped = true; render(); }
-function rateSRS(rating) {
-  const card = state.srsCards[state.srsIdx % state.srsCards.length];
-  card.level = Math.max(0, Math.min(5, card.level + rating - 1));
-  // Re-sort based on level (lower level = needs more review)
-  state.srsCards.sort((a, b) => a.level - b.level);
-  state.srsIdx = (state.srsIdx + 1) % state.srsCards.length;
-  state.srsFlipped = false;
-  if (rating === 2) state.userXP += 1;
-  render();
-}
-
-// Helper: escape HTML
-function escHtml(str) {
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-}
-
-// Helper: escape text for use in HTML data-* attributes
-function attrEsc(str) {
-  return str.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,' ');
-}
-
-// ============================================================
-// VOICE PRONUNCIATION — Web Speech API (fr-FR)
-// ============================================================
-let _frVoice = null;
-let _speakingBtn = null;
-
-function _loadFrVoice() {
-  if (!window.speechSynthesis) return;
-  const voices = window.speechSynthesis.getVoices();
-  _frVoice = voices.find(v => v.lang === 'fr-FR')
-          || voices.find(v => v.lang === 'fr-CA')
-          || voices.find(v => v.lang.startsWith('fr'))
-          || null;
-}
-
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = _loadFrVoice;
-  _loadFrVoice();
-}
-
-function speak(text, btn) {
-  if (!('speechSynthesis' in window)) {
-    alert('متصفحك لا يدعم النطق الصوتي.\nيُنصح باستخدام Chrome أو Edge.');
-    return;
-  }
-  window.speechSynthesis.cancel();
-  if (_speakingBtn) { _speakingBtn.classList.remove('speaking'); _speakingBtn = null; }
-
-  const utt = new SpeechSynthesisUtterance(text);
-  utt.lang = 'fr-FR';
-  utt.rate = 0.82;
-  utt.pitch = 1;
-  _loadFrVoice();
-  if (_frVoice) utt.voice = _frVoice;
-
-  if (btn) { btn.classList.add('speaking'); _speakingBtn = btn; }
-  utt.onend = () => { if (btn) btn.classList.remove('speaking'); _speakingBtn = null; };
-  utt.onerror = () => { if (btn) btn.classList.remove('speaking'); _speakingBtn = null; };
-
-  window.speechSynthesis.speak(utt);
-}
-
-function speakFromInput() {
-  const inp = document.getElementById('ttsInput');
-  const btn = document.querySelector('.tts-panel-btn');
-  if (inp && inp.value.trim()) speak(inp.value.trim(), btn);
-}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
 
 // ============================================================
 // BOOT
 // ============================================================
+initVoices();
 render();
 </script>
 </body>
